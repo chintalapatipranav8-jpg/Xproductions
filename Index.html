@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>X Productions | Beyond Imagination</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #080808;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    #intro {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: #080808;
+    }
+
+    .logo {
+      font-size: clamp(48px, 10vw, 100px);
+      letter-spacing: 12px;
+      color: #d4af72;
+    }
+
+    .tagline {
+      margin-top: 20px;
+      letter-spacing: 5px;
+      color: #aaa;
+      font-size: 12px;
+    }
+
+    .scroll {
+      position: absolute;
+      bottom: 35px;
+      color: #d4af72;
+      font-size: 12px;
+      letter-spacing: 3px;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      50% { opacity: 0.3; }
+    }
+
+    section {
+      min-height: 100vh;
+      padding: 100px 10%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-top: 1px solid #29231b;
+    }
+
+    h2 {
+      color: #d4af72;
+      font-size: clamp(35px, 6vw, 65px);
+      margin-bottom: 25px;
+    }
+
+    p {
+      color: #aaa;
+      font-size: 18px;
+      line-height: 1.8;
+      max-width: 650px;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 25px 8%;
+      display: flex;
+      justify-content: space-between;
+      background: rgba(8,8,8,.85);
+      z-index: 5;
+    }
+
+    nav strong {
+      color: #d4af72;
+      letter-spacing: 4px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    footer {
+      padding: 40px;
+      text-align: center;
+      color: #777;
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <strong>X PRODUCTIONS</strong>
+    <a href="#about">DISCOVER</a>
+  </nav>
+
+  <div id="intro">
+    <div class="logo">X</div>
+    <h1>X PRODUCTIONS</h1>
+    <div class="tagline">BEYOND IMAGINATION</div>
+    <div class="scroll">SCROLL TO ENTER ↓</div>
+  </div>
+
+  <section id="about">
+    <h2>We Create.</h2>
+    <p>
+      We transform ideas into extraordinary experiences.
+      Creativity, vision and execution come together
+      to create something unforgettable.
+    </p>
+  </section>
+
+  <section id="projects">
+    <h2>Our Universe.</h2>
+    <p>
+      Events. Entertainment. Creative productions.
+      A new perspective on every experience.
+    </p>
+  </section>
+
+  <section id="services">
+    <h2>What We Do.</h2>
+    <p>
+      Creative direction, event production,
+      brand experiences and collaborations.
+    </p>
+  </section>
+
+  <section id="contact">
+    <h2>Let's Create.</h2>
+    <p>
+      Have an idea? Let's make it happen.
+      X Productions — Beyond Imagination.
+    </p>
+  </section>
+
+  <footer>
+    © 2026 X PRODUCTIONS. ALL RIGHTS RESERVED.
+  </footer>
+
+</body>
+</html>
