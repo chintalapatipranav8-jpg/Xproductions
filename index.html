@@ -1,165 +1,1024 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>X Productions | Beyond Imagination</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080807">
+<title>X Productions | Beyond Imagination</title>
 
-    html {
-      scroll-behavior: smooth;
-    }
+<style>
+:root {
+  --bg: #080807;
+  --gold: #d7b56d;
+  --light: #f2dfae;
+  --muted: #aaa397;
+  --serif: Georgia, serif;
+}
 
-    body {
-      background: #080808;
-      color: white;
-      font-family: Arial, sans-serif;
-    }
+* {
+  box-sizing: border-box;
+}
 
-    #intro {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      background: #080808;
-    }
+html {
+  scroll-behavior: smooth;
+}
 
-    .logo {
-      font-size: clamp(48px, 10vw, 100px);
-      letter-spacing: 12px;
-      color: #d4af72;
-    }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: #f5f1e8;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+}
 
-    .tagline {
-      margin-top: 20px;
-      letter-spacing: 5px;
-      color: #aaa;
-      font-size: 12px;
-    }
+a {
+  color: inherit;
+  text-decoration: none;
+}
 
-    .scroll {
-      position: absolute;
-      bottom: 35px;
-      color: #d4af72;
-      font-size: 12px;
-      letter-spacing: 3px;
-      animation: pulse 2s infinite;
-    }
+button {
+  font: inherit;
+  cursor: pointer;
+}
 
-    @keyframes pulse {
-      50% { opacity: 0.3; }
-    }
+/* CINEMATIC INTRO */
 
-    section {
-      min-height: 100vh;
-      padding: 100px 10%;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      border-top: 1px solid #29231b;
-    }
+.intro {
+  height: 170vh;
+  background: #030303;
+}
 
-    h2 {
-      color: #d4af72;
-      font-size: clamp(35px, 6vw, 65px);
-      margin-bottom: 25px;
-    }
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(
+    ellipse,
+    #292113 0%,
+    #0a0907 42%,
+    #020202 100%
+  );
+}
 
-    p {
-      color: #aaa;
-      font-size: 18px;
-      line-height: 1.8;
-      max-width: 650px;
-    }
+.stage::before,
+.stage::after {
+  content: "";
+  position: absolute;
+  width: 65vw;
+  height: 65vw;
+  border: 1px solid #d7b56d30;
+  border-radius: 50%;
+  box-shadow: 0 0 100px #d7b56d18;
+  animation: breathe 6s infinite ease-in-out;
+}
 
-    nav {
-      position: fixed;
-      top: 0;
-      width: 100%;
-      padding: 25px 8%;
-      display: flex;
-      justify-content: space-between;
-      background: rgba(8,8,8,.85);
-      z-index: 5;
-    }
+.stage::after {
+  width: 45vw;
+  height: 45vw;
+  animation-delay: -3s;
+}
 
-    nav strong {
-      color: #d4af72;
-      letter-spacing: 4px;
-    }
+@keyframes breathe {
+  50% {
+    transform: scale(1.1);
+    opacity: .4;
+  }
+}
 
-    nav a {
-      color: white;
-      text-decoration: none;
-      font-size: 13px;
-    }
+.beam {
+  position: absolute;
+  width: 2px;
+  height: 90vh;
+  background: linear-gradient(
+    transparent,
+    #d7b56d,
+    transparent
+  );
+  filter: blur(7px);
+  opacity: .35;
+  transform: rotate(35deg);
+}
 
-    footer {
-      padding: 40px;
-      text-align: center;
-      color: #777;
-    }
-  </style>
+.beam.a { left: 20%; }
+.beam.b {
+  right: 20%;
+  transform: rotate(-35deg);
+}
+
+.intro-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 20px;
+  transform: scale(var(--scale, 1));
+  opacity: var(--opacity, 1);
+}
+
+.logo {
+  font: clamp(160px, 32vw, 340px)/.8 var(--serif);
+  letter-spacing: -.1em;
+  padding-right: .1em;
+  color: transparent;
+  background: linear-gradient(
+    120deg,
+    #80602e,
+    #f8e4ae,
+    #a77b37,
+    #f6dda0,
+    #6d4c20
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 0 30px #d7b56d55);
+}
+
+.intro-title {
+  letter-spacing: .4em;
+  padding-left: .4em;
+  margin-top: 35px;
+  font-size: 17px;
+}
+
+.tagline {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: .35em;
+  margin-top: 15px;
+}
+
+.enter {
+  margin-top: 65px;
+  color: var(--light);
+  font-size: 10px;
+  letter-spacing: .25em;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: .35;
+    transform: translateY(5px);
+  }
+}
+
+.flash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    #f5d99b99,
+    transparent 55%
+  );
+  opacity: 0;
+  transform: scale(.1);
+}
+
+/* NAVIGATION */
+
+nav {
+  height: 70px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6vw;
+  background: #080807dd;
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid #d7b56d25;
+}
+
+.brand {
+  font-size: 12px;
+  letter-spacing: .2em;
+  font-weight: bold;
+}
+
+.brand b {
+  font: 26px var(--serif);
+  color: var(--gold);
+  margin-right: 8px;
+}
+
+.navlinks {
+  display: flex;
+  gap: 25px;
+}
+
+.navlinks a,
+.sound {
+  color: #c7bdac;
+  font-size: 10px;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+.navlinks a:hover {
+  color: var(--gold);
+}
+
+.sound,
+.menu {
+  border: 1px solid #d7b56d55;
+  background: transparent;
+  color: var(--light);
+  padding: 10px;
+}
+
+.menu {
+  display: none;
+}
+
+/* HERO SECTION */
+
+.hero {
+  min-height: 88vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 100px 25px;
+  background: radial-gradient(
+    ellipse at center,
+    #241d10 0%,
+    transparent 65%
+  );
+}
+
+.hero-inner {
+  max-width: 850px;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+}
+
+h1 {
+  font: clamp(55px, 10vw, 110px)/.98 var(--serif);
+  font-weight: normal;
+  letter-spacing: -.04em;
+  margin: 25px 0;
+}
+
+h1 em {
+  color: var(--gold);
+  font-weight: normal;
+}
+
+.hero p,
+.section-head p,
+.body-copy {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.hero p {
+  max-width: 570px;
+  margin: auto;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 35px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 15px 23px;
+  background: linear-gradient(
+    120deg,
+    #b58c49,
+    #f0d89e
+  );
+  color: #090909;
+  font-size: 10px;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  border: 1px solid var(--gold);
+  transition: .3s;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 35px #d7b56d25;
+}
+
+.btn.outline {
+  background: transparent;
+  color: var(--light);
+}
+
+/* COMMON SECTIONS */
+
+section.content {
+  padding: 105px 7vw;
+  border-top: 1px solid #d7b56d18;
+}
+
+.section-head {
+  max-width: 700px;
+  margin-bottom: 45px;
+}
+
+h2 {
+  font: normal clamp(40px, 6vw, 68px)/1.05 var(--serif);
+  letter-spacing: -.03em;
+  margin: 15px 0;
+}
+
+.gold {
+  color: var(--gold);
+}
+
+/* SCROLL ANIMATIONS */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity .8s, transform .8s;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* MOBILE DESIGN */
+
+@media(max-width:760px) {
+  nav {
+    padding: 0 5vw;
+  }
+
+  .navlinks {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    right: 0;
+    background: #080807;
+    padding: 25px;
+    flex-direction: column;
+  }
+
+  .navlinks.open {
+    display: flex;
+  }
+
+  .menu {
+    display: inline-block;
+  }
+
+  section.content {
+    padding: 75px 6vw;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <nav>
-    <strong>X PRODUCTIONS</strong>
-    <a href="#about">DISCOVER</a>
-  </nav>
+<!-- CINEMATIC OPENING -->
+<div class="intro" id="intro">
+  <div class="stage">
+    <div class="beam a"></div>
+    <div class="beam b"></div>
+    <div class="intro-content" id="introContent">
+      <div class="logo">X</div>
+      <div class="intro-title">X PRODUCTIONS</div>
+      <div class="tagline">BEYOND IMAGINATION</div>
+      <div class="enter">SCROLL TO ENTER &nbsp; ↓</div>
+    </div>
+    <div class="flash" id="flash"></div>
+  </div>
+</div>
 
-  <div id="intro">
-    <div class="logo">X</div>
-    <h1>X PRODUCTIONS</h1>
-    <div class="tagline">BEYOND IMAGINATION</div>
-    <div class="scroll">SCROLL TO ENTER ↓</div>
+<!-- NAVIGATION -->
+<nav>
+  <a class="brand" href="#home"><b>X</b> PRODUCTIONS</a>
+
+  <div class="navlinks" id="navlinks">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#work">Showcase</a>
+    <a href="#founder">Founder</a>
+    <a href="#connect">Connect</a>
   </div>
 
-  <section id="about">
-    <h2>We Create.</h2>
+  <div style="display:flex;gap:8px">
+    <button class="sound" id="sound">SOUND OFF</button>
+    <button class="menu" id="menu" aria-label="Open menu">☰</button>
+  </div>
+</nav>
+
+<main id="home">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner reveal">
+    <div class="eyebrow">INDEPENDENT CREATIVE PRODUCTION HOUSE</div>
+
+    <h1>
+      We create<br>
+      <em>what moves</em><br>
+      the world.
+    </h1>
+
     <p>
-      We transform ideas into extraordinary experiences.
-      Creativity, vision and execution come together
-      to create something unforgettable.
+      Ideas become experiences. Stories become memories.
+      X Productions brings creativity, people and production
+      together to build something extraordinary.
     </p>
-  </section>
 
-  <section id="projects">
-    <h2>Our Universe.</h2>
+    <div class="actions">
+      <a class="btn" href="#work">Explore our vision</a>
+      <a class="btn outline" href="#connect">Work with us</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="content" id="about">
+  <div class="section-head reveal">
+    <div class="eyebrow">01 / WHO WE ARE</div>
+    <h2>Not just production.<br>
+      <span class="gold">An experience.</span>
+    </h2>
     <p>
-      Events. Entertainment. Creative productions.
-      A new perspective on every experience.
+      X Productions is built around a simple belief:
+      creativity has the power to bring people together.
+      We aim to create meaningful experiences through
+      ambitious ideas, thoughtful execution and collaboration.
     </p>
-  </section>
+  </div>
 
-  <section id="services">
-    <h2>What We Do.</h2>
+  <div class="about-grid reveal"
+    style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:25px">
+
+    <div style="border-top:1px solid #d7b56d66;padding-top:22px">
+      <div class="eyebrow">OUR MINDSET</div>
+      <h3 style="font:28px var(--serif)">Think beyond.</h3>
+      <p class="body-copy">
+        We believe every great project starts with a
+        different perspective.
+      </p>
+    </div>
+
+    <div style="border-top:1px solid #d7b56d66;padding-top:22px">
+      <div class="eyebrow">OUR APPROACH</div>
+      <h3 style="font:28px var(--serif)">Create together.</h3>
+      <p class="body-copy">
+        Strong collaborations turn ambitious ideas
+        into meaningful experiences.
+      </p>
+    </div>
+
+    <div style="border-top:1px solid #d7b56d66;padding-top:22px">
+      <div class="eyebrow">OUR AMBITION</div>
+      <h3 style="font:28px var(--serif)">Make an impact.</h3>
+      <p class="body-copy">
+        We want every detail to contribute to something
+        people remember.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="content" id="services">
+  <div class="section-head reveal">
+    <div class="eyebrow">02 / WHAT WE DO</div>
+    <h2>Ideas into <span class="gold">reality.</span></h2>
     <p>
-      Creative direction, event production,
-      brand experiences and collaborations.
+      Our creative direction is built around bringing
+      people, concepts and production together.
     </p>
-  </section>
+  </div>
 
-  <section id="contact">
-    <h2>Let's Create.</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px">
+
+    <div class="service-card reveal">
+      <div class="eyebrow">01</div>
+      <h3>Event Experiences</h3>
+      <p class="body-copy">
+        Creative concepts and experiences designed
+        to bring communities together.
+      </p>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="eyebrow">02</div>
+      <h3>Film & Visuals</h3>
+      <p class="body-copy">
+        Visual storytelling, creative concepts and
+        cinematic production.
+      </p>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="eyebrow">03</div>
+      <h3>Creative Direction</h3>
+      <p class="body-copy">
+        Turning an initial idea into a clear,
+        distinctive creative vision.
+      </p>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="eyebrow">04</div>
+      <h3>Artist Collaborations</h3>
+      <p class="body-copy">
+        Connecting creative people and exploring
+        opportunities to work together.
+      </p>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="eyebrow">05</div>
+      <h3>Brand Experiences</h3>
+      <p class="body-copy">
+        Building engaging concepts that help brands
+        connect with their audiences.
+      </p>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="eyebrow">06</div>
+      <h3>Production Support</h3>
+      <p class="body-copy">
+        Planning, coordination and creative support
+        for projects and productions.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- SHOWCASE -->
+<section class="content" id="work">
+  <div class="section-head reveal">
+    <div class="eyebrow">03 / THE SHOWCASE</div>
+    <h2>Every idea has<br>
+      <span class="gold">a beginning.</span>
+    </h2>
     <p>
-      Have an idea? Let's make it happen.
-      X Productions — Beyond Imagination.
+      A space for concepts, experiments and future
+      productions. Featured work will be added as
+      projects are completed.
     </p>
-  </section>
+  </div>
 
-  <footer>
-    © 2026 X PRODUCTIONS. ALL RIGHTS RESERVED.
-  </footer>
+  <div class="project-wrap reveal">
+    <div class="project-track" id="track">
 
+      <article class="project-card">
+        <div class="project-number">CONCEPT / 001</div>
+        <div class="project-symbol">✦</div>
+        <h3>The Live Experience</h3>
+        <p>
+          Exploring new possibilities in live events,
+          atmosphere and audience experience.
+        </p>
+        <span class="project-label">CREATIVE CONCEPT</span>
+      </article>
+
+      <article class="project-card">
+        <div class="project-number">CONCEPT / 002</div>
+        <div class="project-symbol">◈</div>
+        <h3>Visual Stories</h3>
+        <p>
+          Exploring cinematic storytelling through
+          images, motion and sound.
+        </p>
+        <span class="project-label">CREATIVE CONCEPT</span>
+      </article>
+
+      <article class="project-card">
+        <div class="project-number">CONCEPT / 003</div>
+        <div class="project-symbol">✧</div>
+        <h3>Creative Collective</h3>
+        <p>
+          Bringing ambitious creative minds together
+          to explore new ideas.
+        </p>
+        <span class="project-label">CREATIVE CONCEPT</span>
+      </article>
+
+    </div>
+
+    <div class="slider-controls">
+      <button class="slider-btn" id="prev" aria-label="Previous project">←</button>
+      <button class="slider-btn" id="next" aria-label="Next project">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section class="content" id="founder">
+  <div class="section-head reveal">
+    <div class="eyebrow">04 / THE PERSON BEHIND THE VISION</div>
+    <h2>Built with <span class="gold">ambition.</span></h2>
+  </div>
+
+  <div class="founder reveal">
+    <div class="founder-mark">X</div>
+    <div class="founder-copy">
+      <div class="eyebrow">FOUNDER</div>
+      <h3>Pranav Ch</h3>
+      <p class="body-copy">
+        Building X Productions around creativity,
+        collaboration and the belief that every
+        great experience begins with a bold idea.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- CONNECT -->
+<section class="content" id="connect">
+  <div class="section-head reveal">
+    <div class="eyebrow">05 / LET'S CONNECT</div>
+    <h2>Every great thing<br>
+      starts with <span class="gold">a conversation.</span>
+    </h2>
+    <p>
+      Have an idea, a collaboration in mind or simply
+      want to connect? Reach out.
+    </p>
+  </div>
+
+  <div class="contact reveal">
+    <a class="btn" href="mailto:chintalapatipranav8@gmail.com">
+      Send an email
+    </a>
+
+    <div class="social">
+      <!-- Replace # with your actual profile links -->
+      <a href="#" data-placeholder>Instagram — X Productions</a>
+      <a href="#" data-placeholder>Personal Instagram</a>
+      <a href="#" data-placeholder>YouTube</a>
+      <a href="#" data-placeholder>LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-brand">X PRODUCTIONS</div>
+  <p>BEYOND IMAGINATION.</p>
+  <p>© <span id="year"></span> X Productions. All rights reserved.</p>
+</footer>
 </body>
+
+<style>
+/* SERVICE CARDS */
+.service-card {
+  padding: 28px;
+  min-height: 205px;
+  border: 1px solid #d7b56d35;
+  background: linear-gradient(145deg,#17140f,#090908);
+  transition: .35s;
+}
+
+.service-card:hover {
+  transform: translateY(-7px);
+  border-color: var(--gold);
+}
+
+.service-card h3 {
+  font: 27px var(--serif);
+  margin: 22px 0 10px;
+}
+
+/* PROJECT SLIDER */
+.project-wrap {
+  overflow: hidden;
+}
+
+.project-track {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-bottom: 15px;
+}
+
+.project-track::-webkit-scrollbar {
+  display: none;
+}
+
+.project-card {
+  flex: 0 0 min(82%, 340px);
+  min-height: 350px;
+  scroll-snap-align: start;
+  padding: 30px;
+  border: 1px solid #d7b56d44;
+  background:
+    radial-gradient(ellipse at 50% 35%,#47351b,#15120d 65%,#090908);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.project-number,
+.project-label {
+  font-size: 9px;
+  color: var(--gold);
+  letter-spacing: .2em;
+}
+
+.project-symbol {
+  font: 85px var(--serif);
+  color: #e4c17c;
+  text-align: center;
+  margin: auto;
+  text-shadow: 0 0 35px #d7b56d55;
+}
+
+.project-card h3 {
+  font: 30px var(--serif);
+  margin: 12px 0;
+}
+
+.project-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.slider-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.slider-btn {
+  width: 45px;
+  height: 45px;
+  border: 1px solid #d7b56d77;
+  color: var(--gold);
+  background: transparent;
+  font-size: 20px;
+}
+
+.slider-btn:hover {
+  background: var(--gold);
+  color: #090909;
+}
+
+/* FOUNDER */
+.founder {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+  padding: 35px;
+  border: 1px solid #d7b56d35;
+  background: linear-gradient(120deg,#1b1710,#090908);
+}
+
+.founder-mark {
+  flex-shrink: 0;
+  font: 100px var(--serif);
+  color: var(--gold);
+}
+
+.founder-copy h3 {
+  font: 36px var(--serif);
+  margin: 12px 0;
+}
+
+/* CONTACT */
+.contact {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.social {
+  display: grid;
+  gap: 18px;
+}
+
+.social a {
+  color: #c8bda9;
+  font-size: 12px;
+  letter-spacing: .1em;
+  border-bottom: 1px solid #d7b56d35;
+  padding-bottom: 10px;
+}
+
+.social a:hover {
+  color: var(--gold);
+}
+
+/* FOOTER */
+footer {
+  padding: 55px 7vw;
+  text-align: center;
+  border-top: 1px solid #d7b56d35;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: .15em;
+}
+
+.footer-brand {
+  font: 30px var(--serif);
+  color: var(--gold);
+  margin-bottom: 15px;
+}
+
+/* SMALL SCREENS */
+@media(max-width:600px) {
+  .founder {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .founder-mark {
+    font-size: 75px;
+  }
+
+  .contact {
+    flex-direction: column;
+  }
+}
+</style>
+
+<script>
+/* CINEMATIC INTRO */
+const intro = document.getElementById("intro");
+const introContent = document.getElementById("introContent");
+const flash = document.getElementById("flash");
+
+function updateIntro() {
+  const distance = intro.offsetHeight - window.innerHeight;
+  const progress = Math.max(0, Math.min(
+    1,
+    -intro.getBoundingClientRect().top / distance
+  ));
+
+  introContent.style.setProperty(
+    "--scale",
+    1 + progress * 2.5
+  );
+
+  introContent.style.setProperty(
+    "--opacity",
+    1 - progress
+  );
+
+  flash.style.opacity = Math.max(
+    0,
+    1 - Math.abs(progress - 0.8) * 5
+  ) * 0.25;
+}
+
+window.addEventListener("scroll", updateIntro, {
+  passive: true
+});
+
+updateIntro();
+
+/* SCROLL REVEALS */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(el => {
+  observer.observe(el);
+});
+
+/* MOBILE MENU */
+const menu = document.getElementById("menu");
+const navlinks = document.getElementById("navlinks");
+
+menu.addEventListener("click", () => {
+  navlinks.classList.toggle("open");
+});
+
+navlinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navlinks.classList.remove("open");
+  });
+});
+
+/* PROJECT SLIDER */
+const track = document.getElementById("track");
+
+document.getElementById("next").addEventListener("click", () => {
+  track.scrollBy({
+    left: 300,
+    behavior: "smooth"
+  });
+});
+
+document.getElementById("prev").addEventListener("click", () => {
+  track.scrollBy({
+    left: -300,
+    behavior: "smooth"
+  });
+});
+
+/* SOUND — ORIGINAL OPTIONAL AMBIENCE */
+let audioContext = null;
+let oscillator = null;
+let gainNode = null;
+let soundOn = false;
+
+const soundButton = document.getElementById("sound");
+
+soundButton.addEventListener("click", async () => {
+  if (!soundOn) {
+    try {
+      audioContext = new (
+        window.AudioContext ||
+        window.webkitAudioContext
+      )();
+
+      await audioContext.resume();
+
+      oscillator = audioContext.createOscillator();
+      gainNode = audioContext.createGain();
+
+      oscillator.type = "sine";
+      oscillator.frequency.value = 55;
+
+      gainNode.gain.value = 0.025;
+
+      oscillator.connect(gainNode);
+      gainNode.connect(audioContext.destination);
+
+      oscillator.start();
+
+      soundOn = true;
+      soundButton.textContent = "SOUND ON";
+    } catch (error) {
+      soundButton.textContent = "SOUND UNAVAILABLE";
+    }
+  } else {
+    if (oscillator) oscillator.stop();
+    if (audioContext) audioContext.close();
+
+    oscillator = null;
+    audioContext = null;
+    gainNode = null;
+
+    soundOn = false;
+    soundButton.textContent = "SOUND OFF";
+  }
+});
+
+/* SOCIAL LINKS — PREVENT EMPTY PLACEHOLDERS */
+document.querySelectorAll("[data-placeholder]").forEach(link => {
+  link.addEventListener("click", event => {
+    if (link.getAttribute("href") === "#") {
+      event.preventDefault();
+      alert("Add your actual profile link here.");
+    }
+  });
+});
+
+/* CURRENT YEAR */
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+</script>
+
 </html>
