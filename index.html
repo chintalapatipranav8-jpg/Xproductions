@@ -693,8 +693,25 @@ footer .footer-brand {
   }
   .reveal { opacity:1; transform:none; }
 }
-</style>
-</head>
+</style>     
+  /* FORCE WEBSITE CONTENT TO SHOW */
+
+.reveal {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+}
+
+#home,
+#about,
+#services,
+#showcase,
+#team,
+#contact {
+  visibility: visible !important;
+}
+
+</head> 
 
 <body>
 
