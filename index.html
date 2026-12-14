@@ -955,11 +955,7 @@ footer .footer-brand {
 
     <br><br>
 
-    <a class="contact-email" href="tel:+91XXXXXXXXXX">
-      +91 XXXXX XXXXX
-    </a>
-
-    <br><br>
+    
 
     <a href="mailto:chintalapatipranav8@gmail.com?subject=Project%20Enquiry"
        class="primary-button">
@@ -1123,31 +1119,19 @@ document.getElementById("enterButton").addEventListener("click", () => {
   },850);
 });
 
-/* APPLICATION EMAIL */
+/* APPLICATION EMAIL 
+
+/* X PRODUCTIONS — APPLICATION FORM */
 
 document.getElementById("applicationForm").addEventListener("submit", event => {
   event.preventDefault();
 
-  const name = document.getElementById("appName").value.trim();
-  const email = document.getElementById("appEmail").value.trim();
-  const role = document.getElementById("appRole").value;
-  const portfolio = document.getElementById("appPortfolio").value.trim();
-  const intro = document.getElementById("appIntro").value.trim();
-
-  const subject = encodeURIComponent("X Productions — Team Application");
-
-  const body = encodeURIComponent(
-    "TEAM APPLICATION\n\n" +
-    "Name: " + name + "\n" +
-    "Email: " + email + "\n" +
-    "Area of interest: " + role + "\n" +
-    "Portfolio: " + (portfolio || "Not provided") + "\n\n" +
-    "Introduction:\n" + intro
+  window.open(
+    "https://forms.gle/cL9wmZjdHLWt39rW7",
+    "_blank"
   );
+});
 
-  window.location.href =
-    "mailto:chintalapatipranav8@gmail.com?subject=" +
-    subject + "&body=" + body;
 });
 
 /* FOOTER YEAR */
